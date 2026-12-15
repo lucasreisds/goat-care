@@ -349,4 +349,12 @@ export const ui = {
     received: (name: string, text: string): string => `${name} mandou um carinho: “${text}”`,
     giftReceived: (name: string, item: string): string => `${name} te deu um presente: ${item}! 🎁 Está no guarda-roupa.`,
   },
+  giftPopup: {
+    title: 'Você ganhou um presente!',
+    from: (name: string): string => `${name} te deu`,
+    wearNow: 'Vestir agora',
+    later: 'Depois',
+    close: 'Fechar',
+    worn: 'Que estilo! 😎',
+  },
 } as const;
