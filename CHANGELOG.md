@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Gift card: when your partner gives you an item, a celebratory card pops up (gift box that opens on a burst
+  of confetti, the item revealed with the sender's name and its slot) with "Vestir agora" to put it on right
+  away or "Depois". Gifts that arrive together show one after the other; reduced-motion users get a static card.
+
 ## [1.1.0] - 2026-11-23
 
 ### Changed
