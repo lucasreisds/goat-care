@@ -15,12 +15,13 @@ import { dayKeyOf } from '../core/time/calendar';
 import type { Caress } from '../online/model';
 import type { PushController } from '../online/push';
 import type { Session } from '../online/session';
-import { lookup, strings } from '../i18n';
+import { strings } from '../i18n';
 import type { CharacterAssets, HomeScene } from '../render/HomeScene';
 import { COMMIT_EVENT, type AppContext } from './context';
 import { h, isModalOpen, toast } from './dom';
 import { openCaresses } from './screens/caresses';
 import { openCouple } from './screens/couple';
+import { showGift } from './screens/giftPopup';
 import { describeRecurrence } from './format';
 import { openGoalEditor } from './screens/goalEditor';
 import { openGoalsList } from './screens/goalsList';
@@ -211,7 +212,8 @@ export class App implements AppContext {
       }
     } else {
       const item = this.deps.assets.items.find((i) => i.def.id === caress.ref)?.def;
-      toast(ui.caresses.giftReceived(name, item ? (lookup(item.nameKey) ?? item.id) : caress.ref), 6000);
+      if (item) showGift(this, { from: name, item });
+      else toast(ui.caresses.giftReceived(name, caress.ref), 6000);
       this.scene().celebrate();
     }
     this.session.markSeen(caress.id);
